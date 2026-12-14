@@ -77,7 +77,7 @@ class _EntryTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    entry.note ?? 'No note',
+                    entry.note != null ? '"${entry.note}"' : '(No note)',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
