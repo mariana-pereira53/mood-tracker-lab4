@@ -42,7 +42,7 @@ MoodEntry? worstEntry(List<MoodEntry> entries) {
   if (entries.isEmpty) return null;
   var worst = entries.first;
   for (final entry in entries) {
-    if (entry.score > worst.score || (entry.score == worst.score && entry.createdAt.isAfter(worst.createdAt))) {
+    if (entry.score < worst.score || (entry.score == worst.score && entry.createdAt.isAfter(worst.createdAt))) {
       worst = entry;
     }
   }
