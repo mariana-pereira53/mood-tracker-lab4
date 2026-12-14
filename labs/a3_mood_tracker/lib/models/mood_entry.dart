@@ -25,3 +25,26 @@ double? averageScore(List<MoodEntry> entries) {
   final total = entries.fold<int>(0, (sum, entry) => sum + entry.score);
   return total / entries.length;
 }
+
+// A3 
+MoodEntry? bestEntry(List<MoodEntry> entries) { 
+  if (entries.isEmpty) return null;
+  var best = entries.first;
+  for (final entry in entries) {
+    if (entry.score > best.score || (entry.score == best.score && entry.createdAt.isAfter(best.createdAt))) {
+      best = entry;
+    }
+  } 
+  return best;
+}
+
+MoodEntry? worstEntry(List<MoodEntry> entries) {
+  if (entries.isEmpty) return null;
+  var worst = entries.first;
+  for (final entry in entries) {
+    if (entry.score < worst.score || (entry.score == worst.score && entry.createdAt.isAfter(worst.createdAt))) {
+      worst = entry;
+    }
+  }
+  return worst;
+}

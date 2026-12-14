@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/mood_entry.dart';
 import '../widgets/mood_card.dart';
 import '../widgets/mood_summary.dart';
+import '../widgets/best_worst_card.dart';
 
 /// The home screen: a summary card followed by the history of entries.
 ///
@@ -29,6 +30,9 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: [
                 MoodSummary(entries: entries),
+                const SizedBox(height: 12),
+                BestWorstCard(entries: entries),
+                const SizedBox(height: 16),
                 const SizedBox(height: 24),
                 Text('History', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
